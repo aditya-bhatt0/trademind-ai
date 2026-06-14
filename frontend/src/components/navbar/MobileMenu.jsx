@@ -9,7 +9,7 @@ export default function MobileMenu({ open, onClose, items, activePath }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-x-0 top-[62px] z-[9999] px-4 sm:px-6"
+className="fixed inset-x-0 top-[62px] z-[9999] px-4 sm:px-6 pointer-events-auto"
         >
           <div className="glass rounded-3xl p-3 border border-neon-500/15 shadow-neon">
             <div className="grid grid-cols-2 gap-2">
