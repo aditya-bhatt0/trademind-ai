@@ -4,7 +4,9 @@ const API_BASE = getApiBaseUrl()
 
 
 export async function fetchAlgoStatus() {
-  const res = await fetch(`${API_BASE}/status`, { method: 'GET' })
+  const url = `${API_BASE}/status`
+  console.log('[fetchAlgoStatus] GET', url)
+  const res = await fetch(url, { method: 'GET' })
   const data = await res.json()
   return data
 }
