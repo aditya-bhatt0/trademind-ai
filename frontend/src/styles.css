@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+/* Subtle scanline / cyber effect */
+.cyber-bg {
+  background-image:
+    radial-gradient(800px circle at 10% 10%, rgba(168, 85, 247, 0.15), transparent 55%),
+    radial-gradient(600px circle at 90% 20%, rgba(192, 132, 252, 0.12), transparent 52%),
+    radial-gradient(700px circle at 30% 90%, rgba(216, 180, 254, 0.10), transparent 55%),
+    repeating-linear-gradient(180deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, transparent 2px, transparent 6px);
+}
+
+.glass {
+  background: rgba(10, 12, 20, 0.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(168, 85, 247, 0.18);
+}
+
+/* Firefox fallback */
+.glow-border {
+  box-shadow: 0 0 0 rgba(168, 85, 247, 0);
+  transition: box-shadow 250ms ease, border-color 250ms ease, transform 250ms ease;
+}
+.glow-border:hover {
+  box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.18), 0 0 28px rgba(168, 85, 247, 0.25);
+  transform: translateY(-2px);
+}
+
