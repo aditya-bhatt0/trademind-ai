@@ -1,6 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion'
 
+import { useNavigate } from 'react-router-dom'
+
 export default function MobileMenu({ open, onClose, items, activePath }) {
+  const navigate = useNavigate()
+
   return (
     <AnimatePresence>
       {open && (
@@ -23,7 +27,8 @@ export default function MobileMenu({ open, onClose, items, activePath }) {
                     onClick={() => {
                       // If MobileMenu is used with a wrapper that expects Link/navigation,
                       // we still ensure the menu closes on tap.
-                      console.log('[MobileMenu] clicked', it.href)
+console.log('[MobileMenu] clicked', it.href)
+                      navigate(it.href)
                       onClose?.()
                     }}
                     className={`w-full text-left px-3 py-2.5 rounded-2xl border transition-all ${
