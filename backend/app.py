@@ -169,6 +169,13 @@ def _run_cmd(cmd):
 def status():
     return jsonify(_get_status().to_dict())
 
+@app.get("/")
+def home():
+    return jsonify({
+        "status": "running",
+        "message": "TradeMind AI Backend Live"
+    })
+
 
 def _get_json():
     try:
