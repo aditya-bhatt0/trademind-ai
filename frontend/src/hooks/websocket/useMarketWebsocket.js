@@ -8,6 +8,8 @@ console.log('[ACTIVE WEBSOCKET HOOK MODULE LOAD] useMarketWebsocket module')
 import { io } from 'socket.io-client'
 import { toCanonicalSymbol } from '../../utils/symbolMapping'
 import { marketStore } from '../../stores/marketStore/marketStore'
+import { getApiBaseUrl } from '../../config/apiBase'
+
 
 const DRIFT_EPS = 1e-9
 const MAX_OHLC_POINTS = 60
@@ -41,7 +43,7 @@ export function useMarketWebsocket({ symbols, timeframe = '1m', onTick, onCandle
   useEffect(() => {
     console.log('[creating socket connection]')
 
-    const socket = io('http://localhost:5000', {
+    const socket = io(getApiBaseUrl(), {
       // Force polling only to avoid websocket upgrade issues in local dev.
       transports: ['polling'],
       reconnection: true,

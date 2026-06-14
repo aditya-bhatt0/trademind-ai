@@ -343,7 +343,7 @@ export default function TradingDashboardPage() {
 
 
                     try {
-                      const apiBase = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:5000'
+                      const apiBase = import.meta.env.VITE_BACKEND_URL || import.meta.env.VITE_API_BASE
                       const res = await fetch(`${apiBase}/api/contact-request`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
