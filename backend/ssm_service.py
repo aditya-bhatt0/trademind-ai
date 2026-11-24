@@ -263,7 +263,7 @@ def _query_live_ec2_service_state() -> AlgoState:
 
     # Step 2: Query service status via dedicated operation
     try:
-        rc, output = _execute_service_operation(ssm, instance_id, "status", timeout_seconds=8)
+        rc, output = _execute_service_operation(ssm, instance_id, "status", timeout_seconds=30)
     except Exception as e:
         state.message = "SSM Query Error"
         state.last_error = str(e)
@@ -395,7 +395,7 @@ def start_showcase_service(requested_instance_ids: Optional[List[str]] = None) -
                 return False, _cached_state.to_dict(), _cached_state.last_error
 
         # Execute start operation (clears marker and starts service)
-        rc, output = _execute_service_operation(ssm, target_instance, "start", timeout_seconds=12)
+        rc, output = _execute_service_operation(ssm, target_instance, "start", timeout_seconds=30)
         if rc != 0:
             raise RuntimeError(f"SSM Start failed (exit {rc}): {output}")
 
@@ -472,7 +472,7 @@ def stop_showcase_service(requested_instance_ids: Optional[List[str]] = None) ->
                 return False, _cached_state.to_dict(), _cached_state.last_error
 
         # Execute stop operation (sets marker and stops service)
-        rc, output = _execute_service_operation(ssm, target_instance, "stop", timeout_seconds=12)
+        rc, output = _execute_service_operation(ssm, target_instance, "stop", timeout_seconds=30)
         if rc != 0:
             raise RuntimeError(f"SSM Stop failed (exit {rc}): {output}")
 
