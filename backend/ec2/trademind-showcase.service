@@ -1,0 +1,20 @@
+[Unit]
+Description=TradeMind Showcase Trading Algorithm Service
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/home/ec2-user/TradeMind-Showcase
+EnvironmentFile=-/home/ec2-user/.trademind.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/ec2-user/TradeMind-Showcase/algo.py
+Restart=no
+TimeoutStopSec=15
+StandardOutput=append:/home/ec2-user/TradeMind-Showcase/algo.log
+StandardError=append:/home/ec2-user/TradeMind-Showcase/algo.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowShowcaseSSMExecuteCustomDocumentOnly",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:SendCommand"
+      ],
+      "Resource": [
+        "arn:aws:ssm:ap-southeast-2:707604457440:document/TradeMindShowcaseServiceControl",
+        "arn:aws:ec2:ap-southeast-2:707604457440:instance/i-0f0fa9fde93af8628"
+      ]
+    },
+    {
+      "Sid": "AllowShowcaseSSMCommandTracking",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:GetCommandInvocation",
+        "ssm:ListCommands"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowShowcaseSSMInstanceDiscovery",
+      "Effect": "Allow",
+      "Action": [
+        "ssm:DescribeInstanceInformation"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

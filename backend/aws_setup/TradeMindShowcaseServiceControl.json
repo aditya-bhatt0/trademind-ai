@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "2.2",
+  "description": "TradeMind Showcase Dedicated Service Control Document. Allows starting, stopping, and inspecting trademind-showcase.service on the showcase instance.",
+  "parameters": {
+    "Operation": {
+      "type": "String",
+      "description": "Operation to perform on trademind-showcase.service",
+      "allowedValues": [
+        "start",
+        "stop",
+        "status"
+      ]
+    }
+  },
+  "mainSteps": [
+    {
+      "action": "aws:runShellScript",
+      "name": "ManageShowcaseService",
+      "inputs": {
+        "runCommand": [
+          "MARKER_FILE=\"/home/ec2-user/TradeMind-Showcase/.manual_stop\"",
+          "case \"{{ Operation }}\" in",
+          "  start)",
+          "    rm -f \"$MARKER_FILE\"",
+          "    systemctl start trademind-showcase.service",
+          "    ;;",
+          "  stop)",
+          "    touch \"$MARKER_FILE\"",
+          "    systemctl stop trademind-showcase.service",
+          "    ;;",
+          "  status)",
+          "    if [ -f \"$MARKER_FILE\" ]; then",
+          "      echo \"ManualStop=true\"",
+          "    else",
+          "      echo \"ManualStop=false\"",
+          "    fi",
+          "    systemctl show trademind-showcase.service --property=ActiveState,SubState,Result,MainPID --no-pager",
+          "    ;;",
+          "  *)",
+          "    echo \"Unauthorized operation: {{ Operation }}\" >&2",
+          "    exit 1",
+          "    ;;",
+          "esac"
+        ]
+      }
+    }
+  ]
+}
